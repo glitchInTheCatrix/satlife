@@ -1,0 +1,4 @@
+node_modules
+bullion-trading-app/node_modules
+bullion-trading-app/backend/node_modules
+bullion-trading-app/frontend/node_modules

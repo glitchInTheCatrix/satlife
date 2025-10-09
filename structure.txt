@@ -1,0 +1,66 @@
+.
+├── bullion-trading-app
+│   ├── backend
+│   │   ├── package.json
+│   │   ├── package-lock.json
+│   │   ├── prisma
+│   │   │   ├── migrations
+│   │   │   │   ├── 20251006094137_init
+│   │   │   │   └── migration_lock.toml
+│   │   │   └── schema.prisma
+│   │   ├── src
+│   │   │   ├── app.controller.ts
+│   │   │   ├── app.module.ts
+│   │   │   ├── app.service.ts
+│   │   │   ├── auth
+│   │   │   │   ├── auth.controller.ts
+│   │   │   │   ├── auth.module.ts
+│   │   │   │   ├── auth.service.ts
+│   │   │   │   ├── dto
+│   │   │   │   ├── guards
+│   │   │   │   └── jwt.strategy.ts
+│   │   │   ├── email
+│   │   │   │   ├── dto
+│   │   │   │   ├── email.module.ts
+│   │   │   │   └── email.service.ts
+│   │   │   ├── excel
+│   │   │   │   ├── excel.module.ts
+│   │   │   │   └── excel.service.ts
+│   │   │   ├── main.ts
+│   │   │   ├── payments
+│   │   │   │   ├── dto
+│   │   │   │   ├── entities
+│   │   │   │   ├── payments.controller.ts
+│   │   │   │   ├── payments.module.ts
+│   │   │   │   └── payments.service.ts
+│   │   │   ├── prices
+│   │   │   │   ├── dto
+│   │   │   │   ├── entities
+│   │   │   │   ├── prices.controller.ts
+│   │   │   │   ├── prices.module.ts
+│   │   │   │   └── prices.service.ts
+│   │   │   ├── prisma
+│   │   │   │   ├── prisma.module.ts
+│   │   │   │   └── prisma.service.ts
+│   │   │   ├── users
+│   │   │   │   ├── users.module.ts
+│   │   │   │   └── users.service.ts
+│   │   │   └── utils
+│   │   │       └── enums.ts
+│   │   └── tsconfig.json
+│   ├── frontend
+│   │   ├── index.html
+│   │   ├── package.json
+│   │   ├── package-lock.json
+│   │   ├── src
+│   │   │   ├── App.jsx
+│   │   │   ├── index.css
+│   │   │   ├── main.jsx
+│   │   │   └── services
+│   │   └── vite.config.js
+│   └── README.md
+├── package.json
+├── package-lock.json
+└── structure.txt
+
+25 directories, 39 files

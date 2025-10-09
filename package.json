@@ -1,0 +1,43 @@
+{
+  "name": "bullion-trading-app",
+  "version": "1.0.0",
+  "description": "Bullion Trading Platform - Full Stack Application",
+  "private": true,
+  "workspaces": [
+    "bullion-trading-app/backend",
+    "bullion-trading-app/frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm run install:frontend && npm run install:backend",
+    "install:frontend": "cd bullion-trading-app/frontend && npm install",
+    "install:backend": "cd bullion-trading-app/backend && npm install",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd bullion-trading-app/frontend && npm run dev",
+    "dev:backend": "cd bullion-trading-app/backend && npm run start:dev",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd bullion-trading-app/frontend && npm run build",
+    "build:backend": "cd bullion-trading-app/backend && npm run build",
+    "start": "node bullion-trading-app/backend/dist/main",
+    "start:prod": "concurrently -k \"npm run start:backend:prod\" \"npm run start:frontend:prod\"",
+    "start:frontend:prod": "cd bullion-trading-app/frontend && npm run preview",
+    "start:backend:prod": "cd bullion-trading-app/backend && npm run start:prod",
+    "test": "npm run test:frontend && npm run test:backend",
+    "test:frontend": "cd bullion-trading-app/frontend && npm test",
+    "test:backend": "cd bullion-trading-app/backend && npm test",
+    "lint": "npm run lint:frontend && npm run lint:backend",
+    "lint:frontend": "cd bullion-trading-app/frontend && npm run lint",
+    "lint:backend": "cd bullion-trading-app/backend && npm run lint",
+    "postinstall": "npm install --workspaces && npx prisma generate --schema=./bullion-trading-app/backend/prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "wait-on": "^7.2.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "@nestjs/mapped-types": "^2.1.0",
+    "@nestjs/swagger": "^11.2.0"
+  }
+}

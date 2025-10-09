@@ -1,0 +1,93 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+enum MetalType {
+  GOLD
+  SILVER
+  PLATINUM
+  PALLADIUM
+}
+
+enum CurrencyType {
+  USD
+  INR
+  EUR
+  GBP
+}
+enum PaymentStatus{
+  PENDING 
+  COMPLETED 
+  FAILED 
+  REFUNDED
+}
+
+enum PaymentType {
+  DEPOSIT
+  WITHDRAWAL
+  REFUND
+  FEE
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int           @id @default(autoincrement())
+  email       String        @unique
+  password    String
+  name        String?
+  balance     Float         @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  investments Investment[]
+  transactions Transaction[]
+  payments    Payment[]
+}
+
+model Investment {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  metal     MetalType   // e.g., "GOLD", "SILVER"
+  quantity  Float    // in grams or ounces
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Transaction {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  metal     MetalType
+  quantity  Float
+  price     Float
+  type      String   // e.g., "BUY", "SELL"
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Price {
+  id        Int      @id @default(autoincrement())
+  metal     MetalType   // e.g., "GOLD", "SILVER"
+  price     Float    // price per gram/unit
+  currency  CurrencyType   @default(USD)
+  timestamp DateTime @default(now())
+}
+
+model Payment {
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  amount      Float
+  currency    CurrencyType    @default(USD)
+  status      PaymentStatus    // e.g., "PENDING", "COMPLETED", "FAILED"
+  type        PaymentType    // e.g., "DEPOSIT", "WITHDRAWAL"
+  referenceId String?   // External payment reference
+  metadata    Json?     // Additional payment details
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id])
+}
