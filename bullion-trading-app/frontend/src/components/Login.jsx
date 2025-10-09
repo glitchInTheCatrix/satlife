@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { TextField, Button, Container, Typography, Box, Alert } from '@mui/material';
+import { useNavigate, Link } from 'react-router-dom';
+import { TextField, Button, Container, Typography, Box, Alert, Grid } from '@mui/material';
 import axios from 'axios';
 
 const Login = () => {
@@ -26,7 +26,6 @@ const Login = () => {
     setLoading(true);
 
     try {
-      // Replace with your actual API endpoint
       const response = await axios.post('http://localhost:3000/api/auth/login', formData);
       
       // Store the token in localStorage
@@ -95,6 +94,14 @@ const Login = () => {
           >
             {loading ? 'Signing in...' : 'Sign In'}
           </Button>
+          
+          <Grid container justifyContent="flex-end">
+            <Grid item>
+              <Link to="/signup" variant="body2">
+                Don't have an account? Sign Up
+              </Link>
+            </Grid>
+          </Grid>
         </Box>
       </Box>
     </Container>
