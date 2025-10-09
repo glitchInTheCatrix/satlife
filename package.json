@@ -27,7 +27,7 @@
     "lint": "npm run lint:frontend && npm run lint:backend",
     "lint:frontend": "cd bullion-trading-app/frontend && npm run lint",
     "lint:backend": "cd bullion-trading-app/backend && npm run lint",
-    "postinstall": "npm install --workspaces && npx prisma generate --schema=./bullion-trading-app/backend/prisma/schema.prisma"
+    "postinstall": "npx prisma generate --schema=./bullion-trading-app/backend/prisma/schema.prisma"
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
