@@ -9,6 +9,8 @@ import { PricesModule } from "./prices/prices.module";
 import { PaymentsModule } from "./payments/payments.module";
 import { EmailModule } from "./email/email.module";
 import { ExcelModule } from "./excel/excel.module";
+import { MetalRatesModule } from "./metal-rates/metal-rates.module";
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -21,6 +23,7 @@ import { ExcelModule } from "./excel/excel.module";
     PaymentsModule,
     EmailModule,
     ExcelModule,
+    MetalRatesModule
   ],
   controllers: [AppController],
   providers: [AppService],

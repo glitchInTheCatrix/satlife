@@ -1,57 +1,16 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider, CssBaseline } from '@mui/material';
-import Login from './components/Login';
-import Signup from './components/Signup';
-import Navbar from './components/Navbar';
-import { Box, Container, Typography, Button } from '@mui/material';
+import {Login} from './components/auth';
+import {Signup} from './components/auth';
+import {Dashboard} from './components/dashboard';
+import {Navbar} from './components/layout';
+import { Box } from '@mui/material';
 import theme from './theme';
 
 // A wrapper for protected routes
 const ProtectedRoute = ({ children }) => {
   const isAuthenticated = !!localStorage.getItem('token');
   return isAuthenticated ? children : <Navigate to="/login" replace />;
-};
-
-// Dashboard component with logout button
-const Dashboard = () => {
-  const navigate = useNavigate();
-  
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    navigate('/login');
-  };
-
-  return (
-    <Container>
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          minHeight: '70vh',
-          justifyContent: 'center',
-          textAlign: 'center',
-          p: 3,
-        }}
-      >
-        <Typography variant="h3" component="h1" gutterBottom>
-          Welcome to SatLife
-        </Typography>
-        <Typography variant="h6" color="text.secondary" paragraph sx={{ maxWidth: '800px', mb: 4 }}>
-          Manage your bullion investments with our comprehensive trading platform.
-          Track prices, execute trades, and monitor your portfolio all in one place.
-        </Typography>
-        <Button 
-          variant="contained" 
-          size="large"
-          onClick={handleLogout}
-          sx={{ mt: 2, px: 4, py: 1.5 }}
-        >
-          Logout
-        </Button>
-      </Box>
-    </Container>
-  );
 };
 
 // Main App component

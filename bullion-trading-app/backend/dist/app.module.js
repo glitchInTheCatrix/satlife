@@ -18,6 +18,7 @@ const prices_module_1 = require("./prices/prices.module");
 const payments_module_1 = require("./payments/payments.module");
 const email_module_1 = require("./email/email.module");
 const excel_module_1 = require("./excel/excel.module");
+const metal_rates_module_1 = require("./metal-rates/metal-rates.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -34,6 +35,7 @@ exports.AppModule = AppModule = __decorate([
             payments_module_1.PaymentsModule,
             email_module_1.EmailModule,
             excel_module_1.ExcelModule,
+            metal_rates_module_1.MetalRatesModule
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
