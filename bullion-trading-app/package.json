@@ -1,0 +1,21 @@
+{
+  "name": "bullion-trading-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd frontend-next && npm install && cd ../backend && npm install",
+    "frontend": "cd frontend-next && npm run dev",
+    "backend": "cd backend && npm run start:dev",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "build": "cd frontend-next && npm run build && cd ../backend && npm run build",
+    "start": "concurrently \"cd backend && npm run start:prod\" \"cd frontend-next && npm start\"",
+    "test": "cd frontend-next && npm test && cd ../backend && npm test",
+    "lint": "cd frontend-next && npm run lint && cd ../backend && npm run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
