@@ -16,5 +16,13 @@ export declare class AuthService {
     }>;
     login(loginUserDto: LoginUserDto): Promise<{
         access_token: string;
+        user: {
+            id: number;
+            email: string;
+            name: string | null;
+            balance: number;
+            createdAt: Date;
+            updatedAt: Date;
+        };
     }>;
 }

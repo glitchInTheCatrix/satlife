@@ -19,44 +19,17 @@ let MetalRatesController = class MetalRatesController {
     constructor(metalRatesService) {
         this.metalRatesService = metalRatesService;
     }
-    async getGoldRate(currency = 'INR') {
-        try {
-            return await this.metalRatesService.getGoldRate(currency);
-        }
-        catch (error) {
-            throw new common_1.BadRequestException(error.message);
-        }
+    async getGoldRate(currency = 'USD') {
+        return this.metalRatesService.getGoldRate(currency);
     }
-    async getSilverRate(currency = 'INR') {
-        try {
-            return await this.metalRatesService.getSilverRate(currency);
-        }
-        catch (error) {
-            throw new common_1.BadRequestException(error.message);
-        }
+    async getSilverRate(currency = 'USD') {
+        return this.metalRatesService.getSilverRate(currency);
     }
-    async getRates(currency = 'INR') {
-        try {
-            return await this.metalRatesService.getRates(currency);
-        }
-        catch (error) {
-            throw new common_1.BadRequestException(error.message);
-        }
+    async getRates(currency = 'USD') {
+        return this.metalRatesService.getRates(currency);
     }
-    async getMetalRate(currency = 'INR', metal) {
-        try {
-            switch (metal) {
-                case 'gold':
-                    return await this.metalRatesService.getGoldRate(currency);
-                case 'silver':
-                    return await this.metalRatesService.getSilverRate(currency);
-                default:
-                    throw new Error('Invalid metal type. Must be "gold" or "silver"');
-            }
-        }
-        catch (error) {
-            throw new common_1.BadRequestException(error.message);
-        }
+    async getMetalRate(metal, currency = 'USD') {
+        return this.metalRatesService.getRateByMetal(metal, currency);
     }
 };
 exports.MetalRatesController = MetalRatesController;
@@ -83,8 +56,8 @@ __decorate([
 ], MetalRatesController.prototype, "getRates", null);
 __decorate([
     (0, common_1.Get)(':metal'),
-    __param(0, (0, common_1.Query)('currency')),
-    __param(1, (0, common_1.Query)('metal')),
+    __param(0, (0, common_1.Param)('metal')),
+    __param(1, (0, common_1.Query)('currency')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, String]),
     __metadata("design:returntype", Promise)

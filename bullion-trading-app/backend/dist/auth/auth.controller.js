@@ -24,8 +24,22 @@ let AuthController = class AuthController {
     signUp(createUserDto) {
         return this.authService.signUp(createUserDto);
     }
-    login(loginUserDto) {
-        return this.authService.login(loginUserDto);
+    async login(loginUserDto, response) {
+        const { access_token, user } = await this.authService.login(loginUserDto);
+        response.cookie('access_token', access_token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            maxAge: 3600 * 1000,
+        });
+        return {
+            message: 'Login successful',
+            user,
+        };
+    }
+    async logout(response) {
+        response.clearCookie('access_token');
+        return { message: 'Logged out successfully' };
     }
 };
 exports.AuthController = AuthController;
@@ -40,10 +54,19 @@ __decorate([
     (0, common_1.HttpCode)(common_1.HttpStatus.OK),
     (0, common_1.Post)('login'),
     __param(0, (0, common_1.Body)()),
+    __param(1, (0, common_1.Res)({ passthrough: true })),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [login_user_dto_1.LoginUserDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:paramtypes", [login_user_dto_1.LoginUserDto, Object]),
+    __metadata("design:returntype", Promise)
 ], AuthController.prototype, "login", null);
+__decorate([
+    (0, common_1.Post)('logout'),
+    (0, common_1.HttpCode)(common_1.HttpStatus.OK),
+    __param(0, (0, common_1.Res)({ passthrough: true })),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], AuthController.prototype, "logout", null);
 exports.AuthController = AuthController = __decorate([
     (0, common_1.Controller)('auth'),
     __metadata("design:paramtypes", [auth_service_1.AuthService])

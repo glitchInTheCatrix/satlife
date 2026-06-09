@@ -6,14 +6,14 @@ export interface MetalRateResponse {
 }
 export declare class MetalRatesService {
     private configService;
+    private readonly logger;
     private readonly apiKey;
     private readonly baseUrl;
     constructor(configService: ConfigService);
+    private mapMetalToSymbol;
     private fetchMetalRate;
     getGoldRate(currency?: string): Promise<MetalRateResponse>;
     getSilverRate(currency?: string): Promise<MetalRateResponse>;
-    getRates(currency?: string): Promise<{
-        gold: MetalRateResponse;
-        silver: MetalRateResponse;
-    }>;
+    getRates(currency?: string): Promise<Record<string, MetalRateResponse>>;
+    getRateByMetal(metal: string, currency?: string): Promise<MetalRateResponse>;
 }
