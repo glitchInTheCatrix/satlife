@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "description": "Bullion Trading Platform - Full Stack Application",
   "private": true,
+  "packageManager": "npm@11.1.0",
   "workspaces": [
     "bullion-trading-app/backend",
-    "bullion-trading-app/frontend"
+    "bullion-trading-app/frontend",
+    "packages/*"
   ],
   "scripts": {
     "install:all": "npm install && npm run install:frontend && npm run install:backend",
@@ -31,7 +33,8 @@
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
-    "wait-on": "^7.2.0"
+    "wait-on": "^7.2.0",
+    "turbo": "latest"
   },
   "engines": {
     "node": ">=16.0.0"

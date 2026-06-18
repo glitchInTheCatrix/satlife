@@ -38,8 +38,10 @@ let AuthService = class AuthService {
             throw new common_1.UnauthorizedException('Invalid credentials');
         }
         const payload = { email: user.email, sub: user.id };
+        const { password, ...userWithoutPassword } = user;
         return {
             access_token: this.jwtService.sign(payload),
+            user: userWithoutPassword,
         };
     }
 };
