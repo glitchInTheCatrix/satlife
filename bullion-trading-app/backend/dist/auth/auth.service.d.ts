@@ -7,9 +7,9 @@ export declare class AuthService {
     private jwtService;
     constructor(usersService: UsersService, jwtService: JwtService);
     signUp(createUserDto: CreateUserDto): Promise<{
+        name: string | null;
         id: number;
         email: string;
-        name: string | null;
         balance: number;
         createdAt: Date;
         updatedAt: Date;
@@ -17,9 +17,9 @@ export declare class AuthService {
     login(loginUserDto: LoginUserDto): Promise<{
         access_token: string;
         user: {
+            name: string | null;
             id: number;
             email: string;
-            name: string | null;
             balance: number;
             createdAt: Date;
             updatedAt: Date;
