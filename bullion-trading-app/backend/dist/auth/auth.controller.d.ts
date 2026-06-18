@@ -6,9 +6,9 @@ export declare class AuthController {
     private authService;
     constructor(authService: AuthService);
     signUp(createUserDto: CreateUserDto): Promise<{
+        name: string | null;
         id: number;
         email: string;
-        name: string | null;
         balance: number;
         createdAt: Date;
         updatedAt: Date;
@@ -16,9 +16,9 @@ export declare class AuthController {
     login(loginUserDto: LoginUserDto, response: Response): Promise<{
         message: string;
         user: {
+            name: string | null;
             id: number;
             email: string;
-            name: string | null;
             balance: number;
             createdAt: Date;
             updatedAt: Date;

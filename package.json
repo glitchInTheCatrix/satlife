@@ -33,14 +33,17 @@
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
-    "wait-on": "^7.2.0",
-    "turbo": "latest"
+    "prisma": "^5.22.0",
+    "turbo": "latest",
+    "wait-on": "^7.2.0"
   },
   "engines": {
     "node": ">=16.0.0"
   },
   "dependencies": {
     "@nestjs/mapped-types": "^2.1.0",
-    "@nestjs/swagger": "^11.2.0"
+    "@nestjs/swagger": "^11.2.0",
+    "@prisma/client": "^5.22.0",
+    "next": "^14.2.5"
   }
 }
